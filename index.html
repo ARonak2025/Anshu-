@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091d">
+<title>For Anshu ✨ | Happy New Year</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--pink:#ff8db7;--gold:#f8d68a;--ink:#fff8fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#10091d;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.32}
+.shade{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(13,6,29,.82),rgba(57,13,48,.65),rgba(7,13,36,.82))}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{min-height:100svh;display:grid;place-items:center;padding:28px 16px}
+.scene{width:min(760px,100%);min-height:570px;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:clamp(25px,6vw,58px);border:1px solid #ffffff24;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 24px 100px #0007;backdrop-filter:blur(12px);animation:rise .7s ease both;position:relative;overflow:hidden}
+.scene.active{display:flex}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500;line-height:1.08;margin:18px 0}
+h1{font-size:clamp(48px,10vw,88px)}h2{font-size:clamp(35px,7vw,58px)}
+.grad{background:linear-gradient(90deg,#fff4d2,#ff9dc5,#d5b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:clamp(15px,2.4vw,18px);line-height:1.8;color:#f5e9f4;max-width:570px;margin:8px auto}
+.heart{font-size:56px;filter:drop-shadow(0 0 22px #ff72ae);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+button{border:0;border-radius:99px;padding:14px 24px;background:linear-gradient(100deg,#ff91b8,#f2c98a);color:#321328;font-weight:700;font-size:14px;cursor:pointer;margin-top:27px;box-shadow:0 10px 30px #ff84b444;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 14px 36px #ff84b477}
+.small{font-size:12px;color:#d7c3d6;margin-top:18px}
+.photo{width:min(270px,70vw);height:290px;object-fit:cover;border-radius:22px;border:2px solid #ffffff55;box-shadow:0 15px 45px #0008;margin:18px auto}
+.photo-pair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.photo-pair .photo{width:min(210px,40vw);height:230px}
+.quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,4vw,31px);line-height:1.5;color:#ffe6f1}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#ff8db7,#f8d68a);width:0;transition:width .4s;z-index:5}
+.counter{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;color:#ffffff99}
+.spark{position:absolute;animation:float 5s ease-in-out infinite;opacity:.7}@keyframes float{50%{transform:translateY(-18px) rotate(18deg)}}
+footer{font-size:11px;color:#d4bfd1;margin-top:24px}
+@media(max-width:520px){.scene{min-height:610px;padding:30px 22px}.photo-pair .photo{width:42vw;height:190px}}
+</style>
+</head>
+<body>
+<!-- Optional: replace the video URL below with your own royalty-free New Year/fireworks MP4. -->
+<video id="bg" autoplay muted loop playsinline poster="assets/fireworks-poster.jpg">
+ <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4">
+</video><audio id="song" loop preload="none"><source src="assets/your-song.mp3" type="audio/mpeg"></audio><div class="shade"></div><canvas id="stars"></canvas><div class="progress" id="progress"></div>
+<main>
+<section class="scene active">
+ <span class="spark" style="top:12%;left:12%">✦</span><span class="spark" style="right:12%;bottom:15%">✧</span>
+ <div class="eyebrow">A little surprise, made with love</div><div class="heart">💗</div>
+ <h1 class="grad">Hey, Anshu!</h1><p>Is naye saal ki sabse pyaari si shuruaat… sirf tumhare naam.</p>
+ <button onclick="startSurprise()">Open your surprise ✨</button><div class="small">Tap to begin • song starts if you add your MP3 💕</div>
+</section>
+<section class="scene">
+ <div class="eyebrow">01 · My favourite person</div><h2 class="grad">Happy New Year,<br>Anshu ❤️</h2>
+ <p>Ek aur saal, aur meri har dua mein tum. Tumhari smile meri favourite notification hai, aur tumhara saath meri favourite feeling.</p>
+ <div class="heart">🥹</div><button onclick="next()">Aage dekho, Sona →</button>
+</section>
+<section class="scene">
+ <div class="eyebrow">02 · Our little memories</div><h2 class="grad">Us, in little moments</h2>
+ <div class="photo-pair"><img class="photo" src="assets/our-photo-1.jpg" alt="Add your first photo"><img class="photo" src="assets/our-photo-2.jpg" alt="Add your second photo"></div>
+ <p>Yahan hamari photos hongi — kyunki mere liye har memory tumhare saath special hai.</p><button onclick="next()">One more thing →</button>
+</section>
+<section class="scene">
+ <div class="eyebrow">03 · My promises</div><h2 class="grad">A few promises…</h2>
+ <p>✨ Tumhari baat dhyaan se sununga.<br>✨ Tumhari khushi mein dil se khush hounga.<br>✨ Mushkil din aayein toh tumhara haath nahi chhodunga.<br>✨ Har din tumhe choose karunga — pyaar, respect aur patience ke saath.</p>
+ <button onclick="next()">Mera note padho 💌</button>
+</section>
+<section class="scene">
+ <div class="eyebrow">04 · Just for you</div><h2 class="grad">Meri Babu Beta 💞</h2>
+ <p class="quote">“Tum meri Sona, mera Laddu, meri Bachuu, meri Baby Wiffy aur meri Malkin ji ho… aur haan, meri pyaari si kuttiyaaaaa 😂❤️”</p>
+ <p>Naam chahe jo bulaun, dil se tum meri sabse pyaari insaan ho.</p><button onclick="next()">Last surprise 🎆</button>
+</section>
+<section class="scene">
+ <div class="eyebrow">05 · From my heart</div><h2 class="grad">Dear Anshu,</h2>
+ <p>Thank you meri life mein hone ke liye. Main nahi jaanta aane wala saal kaisa hoga, par itna chahta hoon ki usmein tumhari hasi, tumhare dreams aur hum dono ke khoobsurat moments bahut saare hon.</p>
+ <p>Apna khayal rakhna, khush rehna, aur kabhi mat bhoolna — you are loved, more than words can say.</p>
+ <div class="heart">❤️</div><h2 class="grad">Happy 2027, Babu!</h2>
+ <p>Hamesha tumhara. 💗</p><button onclick="restart()">Replay our little story ↻</button><footer>Made with all my love, just for Anshu</footer>
+</section>
+</main><div class="counter" id="counter">01 / 06</div>
+<script>
+let current=0;const scenes=[...document.querySelectorAll('.scene')];
+function show(){scenes.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');document.getElementById('progress').style.width=((current+1)/scenes.length*100)+'%'}
+function startSurprise(){const a=document.getElementById("song");a.play().catch(()=>{});next()}
+function next(){if(current<scenes.length-1){current++;show()}}
+function restart(){current=0;show()}
+const c=document.getElementById('stars'),ctx=c.getContext('2d');let pts=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;pts=Array.from({length:100},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+.3,a:Math.random(),v:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,c.width,c.height);pts.forEach(p=>{p.a+=p.v;ctx.globalAlpha=.25+Math.abs(Math.sin(p.a))*.65;ctx.fillStyle='#ffe9f4';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();show();
+</script>
+</body></html>
